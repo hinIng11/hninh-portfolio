@@ -1565,26 +1565,74 @@ table.archival-table tbody tr:hover td {
         window.addEventListener('scroll', revealOnScroll);
         revealOnScroll();
 
-        // 3. Lightbox Xem chi tiết từng tư liệu
+        // 3. Lightbox & Image Slider Xem chi tiết từng tư liệu
         const modal = document.getElementById('artifactModal');
-        function openArtifact(code, title, imgSrc, desc, source) {
+        const modalImg = document.getElementById('modalImg');
+        const sliderPrev = document.getElementById('sliderPrev');
+        const sliderNext = document.getElementById('sliderNext');
+        const sliderDots = document.getElementById('sliderDots');
+
+        let currentImages = [];
+        let currentIndex = 0;
+
+        function openArtifact(code, title, imgInput, desc, source) {
             document.getElementById('modalCode').textContent = code;
             document.getElementById('modalTitle').textContent = title;
-            document.getElementById('modalImg').src = imgSrc;
             document.getElementById('modalDesc').textContent = desc;
             document.getElementById('modalSource').textContent = source;
+
+            // Tự động nhận diện 1 ảnh hay nhiều ảnh (mảng)
+            currentImages = Array.isArray(imgInput) ? imgInput : [imgInput];
+            currentIndex = 0;
+
+            updateSliderView();
             modal.classList.add('open');
         }
 
-        function closeArtifact(e) {
-            if (e.target === modal) {
-                modal.classList.remove('open');
+        function updateSliderView() {
+            modalImg.src = currentImages[currentIndex];
+
+            // Chỉ hiện mũi tên và chấm chỉ báo khi có từ 2 ảnh trở lên
+            if (currentImages.length > 1) {
+                sliderPrev.style.display = 'flex';
+                sliderNext.style.display = 'flex';
+                sliderDots.style.display = 'flex';
+
+                sliderDots.innerHTML = currentImages.map((_, idx) =>
+                    `<span class="slider-dot ${idx === currentIndex ? 'active' : ''}" onclick="goToSlide(${idx})"></span>`
+                ).join('');
+            } else {
+                sliderPrev.style.display = 'none';
+                sliderNext.style.display = 'none';
+                sliderDots.style.display = 'none';
             }
+        }
+
+        function changeSlide(step) {
+            currentIndex = (currentIndex + step + currentImages.length) % currentImages.length;
+            updateSliderView();
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateSliderView();
+        }
+
+        function closeArtifact(e) {
+            if (e.target === modal) modal.classList.remove('open');
         }
 
         function closeArtifactDirect() {
             modal.classList.remove('open');
         }
+
+        // Hỗ trợ bấm phím mũi tên trái/phải và phím ESC trên bàn phím khi thuyết trình
+        document.addEventListener('keydown', (e) => {
+            if (!modal.classList.contains('open')) return;
+            if (e.key === 'ArrowRight' && currentImages.length > 1) changeSlide(1);
+            if (e.key === 'ArrowLeft' && currentImages.length > 1) changeSlide(-1);
+            if (e.key === 'Escape') closeArtifactDirect();
+        });
     </script>
 </body>
 </html>
