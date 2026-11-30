@@ -732,18 +732,33 @@ table.archival-table tbody tr:hover td {
     border: 1px solid var(--border-archival);
 }
 
-/* Khung chứa ảnh Slider trong Lightbox */
+/* Khung chứa dải trượt ảnh mượt mà */
 .modal-slider-wrap {
     position: relative;
     width: 100%;
     margin-bottom: 20px;
+    overflow: hidden; /* Ẩn các ảnh nằm ngoài khung nhìn */
+    border-radius: 12px;
+    background: #f3ede2;
+    border: 1px solid var(--border-archival);
 }
 
-.modal-slider-wrap .modal-img {
-    margin-bottom: 0; /* Bỏ margin cũ vì đã có khung bọc ngoài */
+/* Dải băng chứa các ảnh xếp ngang hàng */
+.modal-slider-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1); /* Hiệu ứng trượt êm ái */
 }
 
-/* 2 nút mũi tên trái / phải ở hai bên cạnh ảnh */
+.modal-slider-track img.modal-img {
+    flex: 0 0 100%;
+    width: 100%;
+    margin-bottom: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* 2 nút mũi tên trái / phải */
 .slider-arrow {
     position: absolute;
     top: 50%;
@@ -765,7 +780,7 @@ table.archival-table tbody tr:hover td {
 
 .slider-arrow:hover {
     background: var(--crimson);
-    transform: translateY(-50%) scale(1.05);
+    transform: translateY(-50%) scale(1.06);
 }
 
 .slider-arrow.prev { left: 12px; }
@@ -1517,7 +1532,10 @@ table.archival-table tbody tr:hover td {
                     <button class="slider-arrow prev" id="sliderPrev" onclick="changeSlide(-1)" title="Ảnh trước">
                         <i class="fas fa-chevron-left"></i>
                     </button>
-                    <img id="modalImg" class="modal-img" src="" alt="Chi tiết tư liệu">
+                    
+                    <!-- Dải băng chứa toàn bộ ảnh sẽ được tự động nạp vào đây -->
+                    <div class="modal-slider-track" id="modalTrack"></div>
+
                     <button class="slider-arrow next" id="sliderNext" onclick="changeSlide(1)" title="Ảnh tiếp theo">
                         <i class="fas fa-chevron-right"></i>
                     </button>
@@ -1565,9 +1583,9 @@ table.archival-table tbody tr:hover td {
         window.addEventListener('scroll', revealOnScroll);
         revealOnScroll();
 
-        // 3. Lightbox & Image Slider Xem chi tiết từng tư liệu
+        // 3. Lightbox & Image Slider Trượt Mượt Mà
         const modal = document.getElementById('artifactModal');
-        const modalImg = document.getElementById('modalImg');
+        const modalTrack = document.getElementById('modalTrack');
         const sliderPrev = document.getElementById('sliderPrev');
         const sliderNext = document.getElementById('sliderNext');
         const sliderDots = document.getElementById('sliderDots');
@@ -1581,18 +1599,31 @@ table.archival-table tbody tr:hover td {
             document.getElementById('modalDesc').textContent = desc;
             document.getElementById('modalSource').textContent = source;
 
-            // Tự động nhận diện 1 ảnh hay nhiều ảnh (mảng)
             currentImages = Array.isArray(imgInput) ? imgInput : [imgInput];
             currentIndex = 0;
 
-            updateSliderView();
+            // Nạp sẵn toàn bộ ảnh vào dải băng để trượt mượt không bị trễ
+            modalTrack.style.transition = 'none';
+            modalTrack.innerHTML = currentImages.map(src =>
+                `<img class="modal-img" src="${src}" alt="${title}">`
+            ).join('');
+            modalTrack.style.transform = 'translateX(0%)';
+
+            // Bật lại hiệu ứng trượt cho các lần bấm chuyển tiếp theo
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    modalTrack.style.transition = 'transform 0.45s cubic-bezier(0.25, 1, 0.5, 1)';
+                });
+            });
+
+            updateSliderControls();
             modal.classList.add('open');
         }
 
-        function updateSliderView() {
-            modalImg.src = currentImages[currentIndex];
+        function updateSliderControls() {
+            // Trượt dải băng sang vị trí ảnh hiện tại
+            modalTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
 
-            // Chỉ hiện mũi tên và chấm chỉ báo khi có từ 2 ảnh trở lên
             if (currentImages.length > 1) {
                 sliderPrev.style.display = 'flex';
                 sliderNext.style.display = 'flex';
@@ -1610,12 +1641,12 @@ table.archival-table tbody tr:hover td {
 
         function changeSlide(step) {
             currentIndex = (currentIndex + step + currentImages.length) % currentImages.length;
-            updateSliderView();
+            updateSliderControls();
         }
 
         function goToSlide(index) {
             currentIndex = index;
-            updateSliderView();
+            updateSliderControls();
         }
 
         function closeArtifact(e) {
@@ -1626,13 +1657,26 @@ table.archival-table tbody tr:hover td {
             modal.classList.remove('open');
         }
 
-        // Hỗ trợ bấm phím mũi tên trái/phải và phím ESC trên bàn phím khi thuyết trình
+        // Hỗ trợ phím mũi tên & ESC trên máy tính
         document.addEventListener('keydown', (e) => {
             if (!modal.classList.contains('open')) return;
             if (e.key === 'ArrowRight' && currentImages.length > 1) changeSlide(1);
             if (e.key === 'ArrowLeft' && currentImages.length > 1) changeSlide(-1);
             if (e.key === 'Escape') closeArtifactDirect();
         });
+
+        // Hỗ trợ vuốt cảm ứng trái/phải trên điện thoại
+        let touchStartX = 0;
+        modalTrack.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        modalTrack.addEventListener('touchend', (e) => {
+            if (currentImages.length <= 1) return;
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 45) changeSlide(1);  // Vuốt sang trái -> ảnh tiếp theo
+            if (touchEndX - touchStartX > 45) changeSlide(-1); // Vuốt sang phải -> ảnh trước đó
+        }, { passive: true });
     </script>
 </body>
 </html>
