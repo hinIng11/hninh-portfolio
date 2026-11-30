@@ -732,6 +732,75 @@ table.archival-table tbody tr:hover td {
     border: 1px solid var(--border-archival);
 }
 
+/* Khung chứa ảnh Slider trong Lightbox */
+.modal-slider-wrap {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.modal-slider-wrap .modal-img {
+    margin-bottom: 0; /* Bỏ margin cũ vì đã có khung bọc ngoài */
+}
+
+/* 2 nút mũi tên trái / phải ở hai bên cạnh ảnh */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 56px;
+    background: rgba(20, 36, 56, 0.72);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    z-index: 10;
+}
+
+.slider-arrow:hover {
+    background: var(--crimson);
+    transform: translateY(-50%) scale(1.05);
+}
+
+.slider-arrow.prev { left: 12px; }
+.slider-arrow.next { right: 12px; }
+
+/* Thanh chấm chỉ báo số lượng ảnh ở mép dưới ảnh */
+.slider-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 36, 56, 0.75);
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    z-index: 10;
+}
+
+.slider-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+    width: 22px; /* Kéo dài thành thanh trắng giống mẫu bản tin */
+    border-radius: 10px;
+    background: #fff;
+}
+
         .modal-meta {
             background: var(--parchment);
             padding: 14px 18px;
@@ -1045,17 +1114,20 @@ table.archival-table tbody tr:hover td {
 
             <!-- Trưng bày Hệ thống Sắc lệnh, Huy động toàn dân & Nghệ Thuật Ngoại Giao (6 Thẻ đồng bộ) -->
             <div class="artifact-grid reveal">
-                <!-- Thẻ 1: TL-04 -->
+                <!-- Thẻ TL-04: Hỗ trợ chuyển nhiều ảnh qua lại -->
                 <div class="artifact-card" onclick="openArtifact(
                     'TL-04 • Xác lập chủ quyền nhân dân',
                     'Cuộc Tổng tuyển cử đầu tiên (06/01/1946) & Quốc hội khóa I (02/03/1946)',
-                    'quoc-hoi-khoa-i.png',
+                    [
+                        'tong-tuyen-cu-1946.png',
+                        'quoc-hoi-khoa-i.png',
+                    ],
                     'Thực hiện Sắc lệnh 14-SL (08/09/1945) và 51-SL (17/10/1945), hơn 90% cử tri cả nước đi bỏ phiếu bầu ra 333 đại biểu Quốc hội khóa I (87% công-nông-chiến sĩ, 10 nữ, 34 dân tộc thiểu số). Ngày 02/03/1946, Quốc hội họp kỳ thứ nhất lập Chính phủ Liên hiệp Kháng chiến do Hồ Chí Minh làm Chủ tịch.',
                     'Đinh Thị Thu Cúc (2017), Lịch sử Việt Nam tập 10 (1945–1950), tr. 75–80; Lê Mậu Hãn (2017), Tập IV, tr. 29–35.'
                 )">
                     <div class="artifact-media">
-                        <span class="artifact-code">TL-04 • Lập hiến</span>
-                        <img src="quoc-hoi-khoa-i.png" alt="Tổng tuyển cử 1946">
+                        <span class="artifact-code">TL-04 • Lập hiến (3 ảnh)</span>
+                        <img src="tong-tuyen-cu-1946.png" alt="Tổng tuyển cử 1946">
                         <span class="zoom-hint"><i class="fas fa-expand"></i></span>
                     </div>
                     <div class="artifact-body">
@@ -1441,7 +1513,17 @@ table.archival-table tbody tr:hover td {
                 <button class="modal-close" onclick="closeArtifactDirect()"><i class="fas fa-times"></i></button>
             </div>
             <div class="modal-content">
-                <img id="modalImg" class="modal-img" src="" alt="Chi tiết tư liệu">
+                <div class="modal-slider-wrap">
+                    <button class="slider-arrow prev" id="sliderPrev" onclick="changeSlide(-1)" title="Ảnh trước">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <img id="modalImg" class="modal-img" src="" alt="Chi tiết tư liệu">
+                    <button class="slider-arrow next" id="sliderNext" onclick="changeSlide(1)" title="Ảnh tiếp theo">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <div class="slider-dots" id="sliderDots"></div>
+                </div>
+
                 <h3 id="modalTitle" style="font-size: 1.45rem; color: var(--navy); margin-bottom: 12px;"></h3>
                 <p id="modalDesc" style="color: var(--text-main); font-size: 0.98rem;"></p>
                 <div class="modal-meta">
