@@ -1272,6 +1272,7 @@ table.archival-table tbody tr:hover td {
             <div class="matrix-wrapper reveal">
                 <div class="matrix-header-bar">
                     <h3><i class="fas fa-table"></i> Bảng 1. Ma trận đối chiếu phong trào yêu nước Việt Nam (1858 - 1945) và Nhà nước VNDCCH (1945 - 1946)</h3>
+                    <span style="font-size: 0.85rem; color: var(--gold-light);">Nhấp biểu tượng mở rộng cuối mỗi hàng để xem chi tiết</span>
                 </div>
                 <table class="archival-table">
                     <thead>
@@ -1279,28 +1280,80 @@ table.archival-table tbody tr:hover td {
                             <th>Tiêu chí so sánh</th>
                             <th>Phong trào yêu nước (1858 - 1945)</th>
                             <th>Nhà nước VNDCCH (1945 - 1946)</th>
+                            <th style="width: 64px; text-align: center;">Chi tiết</th>
                         </tr>
                     </thead>
                     <tbody>
+                        <!-- Hàng 1: Tư tưởng & Đường lối -->
                         <tr>
                             <td class="dimension-cell">Tư tưởng &amp; Đường lối</td>
                             <td>Bế tắc đường lối trước 1930 (khuynh hướng phong kiến lỗi thời; dân chủ tư sản phân hóa, dựa ngoại viện hoặc cải lương); chỉ từ 1930 - 1941 mới tháo gỡ được điểm nghẽn [10, tr. 99, 179-181, 435-445, 703-712].</td>
                             <td>Hiện thực hóa mô hình nhà nước dân chủ mới [14]; Đảng lãnh đạo thực chất bằng thuyết phục [4, tr. 89-91], lấy lập trường dân tộc làm ranh giới đại đoàn kết [11, tr. 12, 188].</td>
+                            <td class="matrix-action-cell">
+                                <button class="matrix-expand-btn" title="Xem chi tiết tiêu chí Tư tưởng & Đường lối" onclick="openArtifact(
+                                    'ĐC-01 • Tiêu chí Tư tưởng & Đường lối',
+                                    'Từ bế tắc đường lối trước 1930 đến mô hình Nhà nước dân chủ mới (1945–1946)',
+                                    'tu-tuong-chinh-tri.png',
+                                    '• Phong trào yêu nước (1858 - 1945): Bế tắc đường lối trước năm 1930 do khuynh hướng phong kiến (Cần Vương) đã lỗi thời, trong khi các trào lưu dân chủ tư sản bị phân hóa giữa xu hướng dựa vào ngoại viện (Phan Bội Châu) hoặc cải lương (Phan Châu Trinh). Chỉ từ giai đoạn 1930 - 1941 (với sự ra đời của Đảng Cộng sản Việt Nam và Hội nghị Trung ương 8 tháng 5/1941) mới tháo gỡ triệt để điểm nghẽn này.\n• Nhà nước VNDCCH (1945 - 1946): Hiện thực hóa mô hình nhà nước dân chủ mới; Đảng lãnh đạo thực chất bằng phương pháp thuyết phục, lấy lập trường giải phóng dân tộc làm ranh giới tối cao để quy tụ khối đại đoàn kết toàn dân.',
+                                    'Đinh Xuân Lâm (Chủ biên) (2017), Lịch sử Việt Nam, Tập III, tr. 99, 179-181, 435-445, 703-712 [10]; Văn kiện Đảng Toàn tập, Tập 8, tr. 89-91 [4]; Hồ Chí Minh Toàn tập, Tập 4, tr. 12, 188 [11]; Nguyễn Thị Hồng Mai (2026) [14].'
+                                )">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </td>
                         </tr>
+
+                        <!-- Hàng 2: Tổ chức & Thể chế -->
                         <tr>
                             <td class="dimension-cell">Tổ chức &amp; Thể chế</td>
                             <td>Triều Nguyễn bảo thủ, ngày càng đối lập với nhân dân [10, tr. 36, 56-57, 71]; các phong trào yêu nước phân tán, thiếu trung tâm chỉ huy thống nhất toàn quốc nên dễ bị cô lập [10, tr. 99, 117, 121].</td>
                             <td>Thiết lập bộ máy nhà nước hợp hiến thống nhất từ trung ương đến cơ sở [1], [6, tr. 98-109, 124], [12, tr. 80], [13, tr. 34-35].</td>
+                            <td class="matrix-action-cell">
+                                <button class="matrix-expand-btn" title="Xem chi tiết tiêu chí Tổ chức & Thể chế" onclick="openArtifact(
+                                    'ĐC-02 • Tiêu chí Tổ chức & Thể chế',
+                                    'Từ sự phân tán, thiếu trung tâm chỉ huy đến Bộ máy Nhà nước hợp hiến thống nhất',
+                                    'hinh-thuc-to-chuc.png',
+                                    '• Phong trào yêu nước (1858 - 1945): Triều đình nhà Nguyễn bảo thủ, khước từ canh tân và ngày càng đối lập với nhân dân; các cuộc khởi nghĩa và phong trào yêu nước hoạt động phân tán theo địa phương, thiếu một trung tâm chỉ huy thống nhất trên phạm vi toàn quốc nên dễ bị thực dân Pháp bao vây, cô lập và đàn áp.\n• Nhà nước VNDCCH (1945 - 1946): Thiết lập bộ máy nhà nước hợp hiến thống nhất từ Trung ương xuống tận cơ sở thông qua cuộc Tổng tuyển cử (06/01/1946), kỳ họp thứ nhất Quốc hội khóa I (02/03/1946), Hiến pháp năm 1946 (09/11/1946) và hệ thống HĐND – Ủy ban hành chính các cấp theo Sắc lệnh số 63-SL.',
+                                    'Hiến pháp năm 1946 [1]; TTLTQG III, Sưu tập Sắc lệnh năm 1945, tr. 98-109, 124 [6]; Đinh Xuân Lâm (2017), Tập III [10]; Đinh Thị Thu Cúc (2017), Tập 10, tr. 80 [12]; Lê Mậu Hãn (2017), Tập IV, tr. 34-35 [13].'
+                                )">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </td>
                         </tr>
+
+                        <!-- Hàng 3: Huy động nguồn lực -->
                         <tr>
                             <td class="dimension-cell">Huy động nguồn lực</td>
                             <td>Dựa vào sĩ phu, nông dân hoặc tầng lớp tư sản, tiểu tư sản; huy động sức mạnh toàn dân và cơ chế điều phối toàn quốc còn thiếu và hạn chế, tự phát [10, tr. 99, 117, 121, 179-181].</td>
                             <td>Kết hợp điều phối nhà nước với phong trào quần chúng tự nguyện (diệt giặc đói, Tuần lễ vàng, Bình dân học vụ, Nam tiến) [4, tr. 2, 32-33, 75], [11, tr. 134, 208], [12, tr. 50-52, 58, 92-93].</td>
+                            <td class="matrix-action-cell">
+                                <button class="matrix-expand-btn" title="Xem chi tiết tiêu chí Huy động nguồn lực" onclick="openArtifact(
+                                    'ĐC-03 • Tiêu chí Huy động nguồn lực',
+                                    'Kết hợp điều phối Nhà nước với phong trào quần chúng tự nguyện (1945–1946)',
+                                    'luc-luong-xa-hoi.png',
+                                    '• Phong trào yêu nước (1858 - 1945): Chủ yếu dựa vào từng lực lượng đơn lẻ như văn thân sĩ phu, nông dân hoặc tầng lớp tư sản, tiểu tư sản; thiếu cơ chế điều phối thống nhất toàn quốc nên việc huy động sức mạnh toàn dân còn hạn chế và mang tính tự phát.\n• Nhà nước VNDCCH (1945 - 1946): Kết hợp chặt chẽ giữa năng lực điều phối của bộ máy nhà nước mới với tinh thần tự nguyện của quần chúng nhân dân qua bốn phong trào lớn: Diệt giặc đói (tăng gia sản xuất, hũ gạo cứu đói), Tuần lễ vàng & Quỹ Độc lập (370 kg vàng, 20 triệu đồng), Bình dân học vụ (xóa mù chữ cho hơn 2,5 triệu người) và phong trào Nam tiến chi viện tiền tuyến.',
+                                    'Văn kiện Đảng Toàn tập, Tập 8, tr. 2, 32-33, 75 [4]; Đinh Xuân Lâm (2017), Tập III [10]; Hồ Chí Minh Toàn tập, Tập 4, tr. 134, 208 [11]; Đinh Thị Thu Cúc (2017), Tập 10, tr. 50-52, 58, 92-93 [12].'
+                                )">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </td>
                         </tr>
+
+                        <!-- Hàng 4: Vị thế pháp lý & Đối ngoại -->
                         <tr>
                             <td class="dimension-cell">Vị thế pháp lý &amp; Đối ngoại</td>
                             <td>Triều Nguyễn có tư cách nhà nước độc lập trước 1884 nhưng đối ngoại nhu nhược, cắt đất đầu hàng rồi trở thành bù nhìn dưới ách thuộc địa [10, tr. 50, 87, 130-136]; các phong trào yêu nước hoạt động bất hợp pháp, thiếu chủ thể nhà nước đại diện quốc gia [10, tr. 171-203].</td>
                             <td>Xác lập tính chính danh và tư cách nhà nước độc lập trước quốc dân [1], [3, tr. 74-75], [11, tr. 216-217]; vận dụng ngoại giao hòa hoãn có nguyên tắc (06/3 và 14/9/1946) để phân hóa kẻ thù [4, tr. 27, 48-50, 136-138], [12, tr. 165-172, 185-190].</td>
+                            <td class="matrix-action-cell">
+                                <button class="matrix-expand-btn" title="Xem chi tiết tiêu chí Vị thế pháp lý & Đối ngoại" onclick="openArtifact(
+                                    'ĐC-04 • Tiêu chí Vị thế pháp lý & Đối ngoại',
+                                    'Xác lập tính chính danh Nhà nước và nghệ thuật ngoại giao hòa hoãn có nguyên tắc',
+                                    'nang-luc-quan-tri.png',
+                                    '• Phong trào yêu nước (1858 - 1945): Triều Nguyễn tuy có tư cách nhà nước độc lập trước năm 1884 nhưng đối ngoại nhu nhược, từng bước cắt đất đầu hàng (Hiệp ước Nhâm Tuất 1862, Giáp Tuất 1874, Harmand 1883, Patenôtre 1884) rồi trở thành chính quyền bù nhìn; các phong trào yêu nước sau đó hoạt động bất hợp pháp, thiếu một chủ thể nhà nước đại diện quốc gia.\n• Nhà nước VNDCCH (1945 - 1946): Xác lập vững chắc tính chính danh và tư cách một nhà nước độc lập trước quốc dân và thế giới; đồng thời vận dụng linh hoạt sách lược ngoại giao hòa hoãn có nguyên tắc qua Hiệp định Sơ bộ (06/03/1946) và Tạm ước Việt – Pháp (14/09/1946) nhằm phân hóa kẻ thù, đẩy nhanh 20 vạn quân Tưởng về nước và tranh thủ thời gian chuẩn bị lực lượng.',
+                                    'Hiến pháp năm 1946 [1]; Đào Trí Úc & Hoàng Thị Kim Quế (2017), tr. 74-75 [3]; Văn kiện Đảng Toàn tập, Tập 8, tr. 27, 48-50, 136-138 [4]; Đinh Xuân Lâm (2017), Tập III [10]; Hồ Chí Minh Toàn tập, Tập 4, tr. 216-217 [11]; Đinh Thị Thu Cúc (2017), Tập 10, tr. 165-190 [12].'
+                                )">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
