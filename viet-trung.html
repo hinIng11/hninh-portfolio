@@ -1461,6 +1461,423 @@ header a,
 [class*="ornament"] {
     pointer-events: none !important;
 }
+
+/* =========================================================
+   TỐI ƯU GIAO DIỆN ĐIỆN THOẠI (MOBILE RESPONSIVE FIX)
+   ========================================================= */
+@media (max-width: 768px) {
+    /* 1. Khóa tràn ngang & đưa cỡ chữ về tỷ lệ chuẩn điện thoại */
+    html {
+        font-size: 15px !important;
+        overflow-x: hidden !important;
+    }
+
+    body {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    /* 2. Thanh điều hướng trên cùng: gọn 1 hàng, không đè nút */
+    header,
+    .topbar {
+        height: 54px !important;
+        padding: 0 10px !important;
+        gap: 6px !important;
+    }
+
+    .topbar-title {
+        display: none !important;
+    }
+
+    .topbar-controls,
+    .topbar-left {
+        gap: 6px !important;
+    }
+
+    header button,
+    .topbar button,
+    .ctrl-btn {
+        padding: 6px 10px !important;
+        font-size: 12.5px !important;
+        border-radius: 8px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Ẩn nút chỉ dùng cho máy tính (A+, A-, Toàn màn hình) để thanh bar thoáng */
+    .ctrl-btn[onclick*="adjustFont"],
+    .ctrl-btn[onclick*="Fullscreen"],
+    .ctrl-btn[onclick*="fullscreen"],
+    .hide-sm {
+        display: none !important;
+    }
+
+    /* 3. Khung Slide trên điện thoại: cho cuộn dọc mượt, không cắt mất chữ */
+    .slide-stage,
+    .slide-deck,
+    [class*="slide-stage"],
+    [class*="pres-stage"],
+    [class*="deck-stage"] {
+        padding: 62px 8px 76px !important;
+        height: 100dvh !important;
+        min-height: 100vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        display: block !important;
+    }
+
+    .slide,
+    .slide-frame,
+    .slide-section,
+    .slide-inner {
+        width: 100% !important;
+        height: auto !important;
+        min-height: calc(100dvh - 140px) !important;
+        padding: 18px 14px 28px !important;
+        border-radius: 12px !important;
+        overflow: visible !important;
+    }
+
+    .slide-section.hero-slide,
+    .slide.hero-slide,
+    .slide.cover-slide {
+        padding: 24px 16px !important;
+    }
+
+    /* Ẩn họa tiết góc / số trang nền gây rối trên màn hình nhỏ */
+    [class*="watermark"],
+    [class*="corner"],
+    [class*="ornament"],
+    [class*="ring"] {
+        display: none !important;
+    }
+
+    /* 4. Tiêu đề & chữ vừa vặn chiều ngang điện thoại */
+    h1,
+    .hero-slide h1 {
+        font-size: 1.45rem !important;
+        line-height: 1.32 !important;
+        margin-bottom: 14px !important;
+    }
+
+    h2,
+    .part-title,
+    .slide-title {
+        font-size: 1.22rem !important;
+        line-height: 1.35 !important;
+        margin-bottom: 12px !important;
+    }
+
+    h3,
+    .sub-title {
+        font-size: 1.06rem !important;
+    }
+
+    .slide p,
+    .slide li,
+    .prose-block p {
+        font-size: 0.95rem !important;
+        line-height: 1.6 !important;
+        text-align: left !important;
+        overflow-wrap: break-word !important;
+    }
+
+    /* 5. Ép toàn bộ lưới nhiều cột xếp dọc thành 1 cột sạch sẽ */
+    .slide-body,
+    .slide-content,
+    .visual-strip,
+    .split-grid,
+    .stepper-grid,
+    .structured-grid-2,
+    .structured-grid-3,
+    .media-grid,
+    .timeline-row,
+    [class*="s-grid"],
+    [class*="slide-grid"],
+    [class*="cols-"] {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+        min-width: 0 !important;
+    }
+
+    /* Đảm bảo mọi thẻ con không bị ép tràn viền */
+    .s-card,
+    .info-card,
+    .split-panel,
+    .step-box,
+    .struct-card,
+    .tl-node,
+    [class*="card"] {
+        padding: 14px !important;
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Nhãn nổi giữa 2 cột (như Hội tụ 11/1991) tự xếp vào giữa, không che chữ */
+    [class*="badge-center"],
+    [class*="converge"],
+    [class*="vs-badge"],
+    [class*="merge"] {
+        position: static !important;
+        transform: none !important;
+        margin: 4px auto !important;
+        width: fit-content !important;
+    }
+
+    /* 6. Ảnh tư liệu & Biểu đồ Chart.js vừa khung dọc */
+    .doc-figure img {
+        aspect-ratio: 16 / 10 !important;
+        max-height: 220px !important;
+        object-fit: cover !important;
+    }
+
+    .doc-figure img.fit-contain {
+        object-fit: contain !important;
+        max-height: 240px !important;
+    }
+
+    .doc-figure figcaption {
+        font-size: 0.82rem !important;
+        padding: 9px 12px !important;
+    }
+
+    .chart-container-box {
+        padding: 14px 12px !important;
+    }
+
+    .chart-canvas-wrap {
+        height: 230px !important;
+    }
+
+    /* 7. Công thức SNC & Tài liệu tham khảo tự xuống dòng, không tràn URL */
+    .formula-bar {
+        padding: 12px !important;
+        gap: 6px !important;
+        font-size: 0.85rem !important;
+    }
+
+    .ref-list li {
+        font-size: 0.85rem !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+    }
+
+    /* 8. Thanh điều khiển Slide dưới cùng (Dock): gọn 1 dòng */
+    .pres-footer,
+    [class*="dock"] {
+        height: 56px !important;
+        padding: 0 10px !important;
+        gap: 6px !important;
+        justify-content: space-between !important;
+    }
+
+    .slide-select,
+    [class*="dock"] select {
+        display: none !important;
+    }
+
+    .slide-counter {
+        min-width: auto !important;
+        font-size: 0.85rem !important;
+        padding: 0 4px !important;
+    }
+
+    .pres-footer button,
+    [class*="dock"] button {
+        padding: 7px 11px !important;
+        font-size: 13px !important;
+    }
+
+    /* 9. Ngăn trượt xem toàn văn & Mục lục (Trang Đầy đủ) vừa màn hình */
+    .sidebar,
+    [class*="drawer"] {
+        width: 88vw !important;
+        max-width: 360px !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 14px 10px 72px !important;
+    }
+
+    /* 10. Lightbox phóng to ảnh gọn cho màn hình cảm ứng */
+    .img-lightbox {
+        padding: 14px !important;
+    }
+
+    .img-lightbox img {
+        max-width: 96vw !important;
+        max-height: 70dvh !important;
+    }
+}
+
+/* === GALLERY NHIỀU ẢNH CÓ MŨI TÊN LƯỚT === */
+.doc-figure[data-gallery] {
+    position: relative;
+}
+
+/* Nhãn nhỏ báo hiệu ảnh có nhiều trang ngay trên slide */
+.doc-figure[data-gallery]::after {
+    content: "\f302  Nhiều ảnh";
+    font-family: "Font Awesome 6 Free", "Be Vietnam Pro", sans-serif;
+    font-weight: 900;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 0.74rem;
+    pointer-events: none;
+    backdrop-filter: blur(4px);
+}
+
+/* Khung Lightbox hỗ trợ lướt nhiều ảnh */
+#galleryLightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(8px);
+    z-index: 3000 !important;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 72px;
+    cursor: default;
+}
+
+#galleryLightbox.open {
+    display: flex;
+}
+
+.gl-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 90vw;
+    max-height: 76vh;
+}
+
+.gl-stage img {
+    max-width: 86vw;
+    max-height: 76vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+    user-select: none;
+}
+
+/* Nút mũi tên Trái / Phải giống trang triển lãm */
+.gl-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 3010;
+}
+
+.gl-nav:hover {
+    background: #d97706;
+    border-color: #d97706;
+    color: #0f172a;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.gl-prev { left: 22px; }
+.gl-next { right: 22px; }
+
+/* Nút đóng góc trên phải */
+.gl-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 1.15rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    z-index: 3010;
+}
+.gl-close:hover { background: #b91c1c; border-color: #b91c1c; }
+
+/* Bộ đếm số trang & chấm chỉ mục */
+.gl-meta {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    max-width: 860px;
+    text-align: center;
+}
+
+.gl-counter {
+    background: rgba(217, 119, 6, 0.22);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 3px 12px;
+    border-radius: 50px;
+}
+
+.gl-caption {
+    color: #f8fafc;
+    font-size: 0.94rem;
+    line-height: 1.5;
+}
+
+.gl-dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.gl-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.gl-dot.active {
+    background: #fbbf24;
+    transform: scale(1.25);
+}
+
+@media (max-width: 768px) {
+    #galleryLightbox { padding: 16px 12px; }
+    .gl-stage img { max-width: 94vw; max-height: 66dvh; }
+    .gl-nav { width: 40px; height: 40px; font-size: 1rem; }
+    .gl-prev { left: 8px; }
+    .gl-next { right: 8px; }
+}
     </style>
 </head>
 <body class="mode-slide">
@@ -1614,12 +2031,12 @@ header a,
 
                         <div style="display: flex; flex-direction: column; gap: 14px; justify-content: center;">
                             <figure class="s-photo">
-                                <img src="images/viet-trung/hiep-uoc-viet-xo-1978.jpg" alt="Lễ ký Hiệp ước Hữu nghị và Hợp tác toàn diện Việt – Xô (3/11/1978)">
-                                <figcaption><strong>Ảnh 1:</strong> Cuộc đảo chính tháng 8/1991 ở Liên Xô (Nguồn: TTXVN)</figcaption>
+                                <img src="cuoc-dao-chinh-thang-8.jpg" alt="Lễ ký Hiệp ước Hữu nghị và Hợp tác toàn diện Việt – Xô (3/11/1978)">
+                                <figcaption><strong>Ảnh 1:</strong> Cuộc đảo chính tháng 8/1991 ở Liên Xô. </figcaption>
                             </figure>
                             <figure class="s-photo">
-                                <img src="images/viet-trung/ha-co-lien-xo-1991.jpg" alt="Thời khắc hạ cờ Liên Xô tại điện Kremlin (26/12/1991)">
-                                <figcaption><strong>Ảnh 2:</strong> Lá cờ đỏ búa liềm hạ xuống trên nóc điện Kremlin (26/12/1991). (Nguồn: Tư liệu lịch sử)</figcaption>
+                                <img src="ha-co-lien-xo-1991.jpg" alt="Thời khắc hạ cờ Liên Xô tại điện Kremlin (26/12/1991)">
+                                <figcaption><strong>Ảnh 2:</strong> Lá cờ đỏ búa liềm hạ xuống trên nóc điện Kremlin (26/12/1991).</figcaption>
                             </figure>
                         </div>
                     </div>
@@ -1670,7 +2087,7 @@ header a,
                                 <li>Mâu thuẫn Mỹ – Trung gay gắt; tháng 9/1991 Đặng Tiểu Bình nhận định hình thành <strong>“một cuộc Chiến tranh Lạnh mới”</strong>.</li>
                             </ul>
                             <figure class="s-photo" style="margin-top: auto;">
-                                <img class="compact-img" src="images/viet-trung/thien-an-mon-1989.jpg" alt="Biến cố Quảng trường Thiên An Môn (6/1989)">
+                                <img class="compact-img" src="thien-an-mon.jpg" alt="Biến cố Quảng trường Thiên An Môn (6/1989)">
                                 <figcaption><strong>Ảnh 4:</strong> Biến cố tại Quảng trường Thiên An Môn (6/1989) và sức ép phương Tây.</figcaption>
                             </figure>
                         </div>
@@ -1733,7 +2150,7 @@ header a,
                     <!-- Bottom: 3-column Row (2 Photos + Ripple Effects) -->
                     <div class="s-grid-3">
                         <figure class="s-photo">
-                            <img src="images/viet-trung/rut-quan-campuchia-1989.jpg" alt="Rút quân tình nguyện Việt Nam khỏi Campuchia 9/1989">
+                            <img src="rut-quan-khoi-campuchia-1989.jpg" alt="Rút quân tình nguyện Việt Nam khỏi Campuchia 9/1989">
                             <figcaption><strong>Ảnh 5:</strong> Quân tình nguyện Việt Nam rút khỏi Campuchia (9/1989).</figcaption>
                         </figure>
                         <figure class="s-photo">
@@ -1899,7 +2316,7 @@ header a,
 
                         <div style="display: flex; flex-direction: column; gap: 14px; justify-content: center;">
                             <figure class="s-photo">
-                                <img src="images/viet-trung/hoi-nghi-thanh-do-1990.jpg" alt="Hội nghị Thành Đô 3–4/9/1990">
+                                <img src="hoi-nghi-thanh-do.jpg" alt="Hội nghị Thành Đô 3–4/9/1990">
                                 <figcaption><strong>Ảnh 7:</strong> Tư liệu cuộc gặp cấp cao bí mật tại Hội nghị Thành Đô (3–4/9/1990).</figcaption>
                             </figure>
                             <figure class="s-photo">
@@ -1964,13 +2381,15 @@ header a,
 
                         <div style="display: flex; flex-direction: column; gap: 14px; justify-content: center;">
                             <figure class="s-photo">
-                                <img src="images/viet-trung/tham-trung-quoc-1991.jpg" alt="Đoàn cấp cao Việt Nam thăm Trung Quốc 11/1991">
+                                <img src="tham-trung-quoc.jpg" alt="Đoàn cấp cao Việt Nam thăm Trung Quốc 11/1991">
                                 <figcaption><strong>Ảnh 9:</strong> Tổng Bí thư Đỗ Mười &amp; Chủ tịch HĐBT Võ Văn Kiệt thăm Trung Quốc (5–10/11/1991).</figcaption>
                             </figure>
-                            <figure class="s-photo">
-                                <img class="fit-contain" src="images/viet-trung/thong-cao-chung-1991.jpg" alt="Thông cáo chung ngày 10/11/1991">
-                                <figcaption><strong>Ảnh 10:</strong> Bản chụp Thông cáo chung Bắc Kinh ngày 10/11/1991.</figcaption>
-                            </figure>
+                            <figure class="doc-figure"
+        data-gallery="images/viet-trung/thong-cao-chung-1991-1.jpg, images/viet-trung/thong-cao-chung-1991-2.jpg, images/viet-trung/thong-cao-chung-1991-3.jpg"
+        data-captions="Ảnh 10 (Trang 1/3): Bản chụp Thông cáo chung Bắc Kinh ngày 10/11/1991. | Ảnh 10 (Trang 2/3): Bản chụp Thông cáo chung Bắc Kinh ngày 10/11/1991. | Ảnh 10 (Trang 3/3): Bản chụp Thông cáo chung Bắc Kinh ngày 10/11/1991.">
+    <img class="fit-contain" src="thong-cao-bac-kinh-1.jpg" alt="Bản chụp Thông cáo chung ngày 10/11/1991">
+    <figcaption><strong>Ảnh 10:</strong> Bản chụp Thông cáo chung Bắc Kinh ngày 10/11/1991 (Bấm để xem 3 trang).</figcaption>
+</figure>
                         </div>
                     </div>
                 </div>
@@ -2270,7 +2689,7 @@ header a,
                                         <li>Sự kiện <strong>Hải Dương 981 (5–7/2014)</strong>: cách Lý Sơn ~119 hải lý, bờ biển VN ~130 hải lý.</li>
                                     </ul>
                                     <figure class="s-photo">
-                                        <img class="fit-contain" style="max-height: 92px;" src="images/viet-trung/hai-duong-981-2014.jpg" alt="Giàn khoan Hải Dương 981">
+                                        <img class="fit-contain" style="max-height: 92px;" src="hai-duong-981" alt="Giàn khoan Hải Dương 981">
                                         <figcaption style="padding: 4px 6px; font-size: 0.72rem;"><strong>Ảnh 16:</strong> HD-981 (2014)</figcaption>
                                     </figure>
                                 </div>
@@ -3136,6 +3555,169 @@ header a,
             applyZoom();
         }
     });
+})();
+</script>
+
+<script>
+;(() => {
+    let startX = 0, startY = 0;
+
+    document.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+        if (!e.changedTouches.length) return;
+        // Không chuyển slide khi đang mở ảnh phóng to hoặc ngăn đọc toàn văn
+        if (document.querySelector('.img-lightbox.open, [class*="drawer"].open')) return;
+
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+
+        // Chỉ nhận cử chỉ vuốt ngang rõ ràng (hơn 65px và lệch ngang lớn hơn lệch dọc)
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+            if (dx < 0) {
+                if (typeof nextSlide === 'function') nextSlide();
+                else document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+            } else {
+                if (typeof prevSlide === 'function') prevSlide();
+                else document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+            }
+        }
+    }, { passive: true });
+})();
+</script>
+
+<script>
+;(() => {
+    // Tạo sẵn khung Gallery Lightbox trong trang (không làm hỏng Lightbox cũ)
+    const modal = document.createElement('div');
+    modal.id = 'galleryLightbox';
+    modal.className = 'img-lightbox';
+    modal.innerHTML = `
+        <button class="gl-close" type="button" title="Đóng (ESC)"><i class="fas fa-times"></i></button>
+        <button class="gl-nav gl-prev" type="button" title="Ảnh trước (←)"><i class="fas fa-chevron-left"></i></button>
+        <div class="gl-stage"><img id="glImg" src="" alt=""></div>
+        <button class="gl-nav gl-next" type="button" title="Ảnh tiếp (→)"><i class="fas fa-chevron-right"></i></button>
+        <div class="gl-meta">
+            <span class="gl-counter" id="glCounter"></span>
+            <div class="gl-caption" id="glCaption"></div>
+            <div class="gl-dots" id="glDots"></div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+
+    const glImg = document.getElementById('glImg');
+    const glCounter = document.getElementById('glCounter');
+    const glCaption = document.getElementById('glCaption');
+    const glDots = document.getElementById('glDots');
+    const btnPrev = modal.querySelector('.gl-prev');
+    const btnNext = modal.querySelector('.gl-next');
+    const btnClose = modal.querySelector('.gl-close');
+
+    let images = [];
+    let captions = [];
+    let fallbackCaption = '';
+    let currentIndex = 0;
+
+    function makePlaceholder(path) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+            <rect width="800" height="500" fill="#e2e8f0"/>
+            <rect x="28" y="28" width="744" height="444" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10 8"/>
+            <text x="400" y="232" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#1e3a5f">Vị trí ảnh tư liệu</text>
+            <text x="400" y="272" text-anchor="middle" font-family="monospace" font-size="18" fill="#64748b">${path}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function renderImage() {
+        const src = images[currentIndex];
+        glImg.onerror = () => {
+            glImg.onerror = null;
+            glImg.src = makePlaceholder(src);
+        };
+        glImg.src = src;
+        glCounter.textContent = `Ảnh ${currentIndex + 1} / ${images.length}`;
+        glCaption.innerHTML = captions[currentIndex] || fallbackCaption;
+
+        glDots.innerHTML = '';
+        images.forEach((_, idx) => {
+            const dot = document.createElement('span');
+            dot.className = 'gl-dot' + (idx === currentIndex ? ' active' : '');
+            dot.addEventListener('click', (e) => {
+                e.stopPropagation();
+                currentIndex = idx;
+                renderImage();
+            });
+            glDots.appendChild(dot);
+        });
+    }
+
+    function openGallery(fig) {
+        images = fig.dataset.gallery.split(',').map(s => s.trim()).filter(Boolean);
+        if (!images.length) return;
+        captions = fig.dataset.captions ? fig.dataset.captions.split('|').map(s => s.trim()) : [];
+        const capEl = fig.querySelector('figcaption');
+        fallbackCaption = capEl ? capEl.innerHTML : '';
+        currentIndex = 0;
+        renderImage();
+        modal.classList.add('open');
+    }
+
+    function closeGallery() {
+        modal.classList.remove('open');
+    }
+
+    function stepGallery(delta) {
+        currentIndex = (currentIndex + delta + images.length) % images.length;
+        renderImage();
+    }
+
+    // Chặn click trên ảnh có data-gallery để mở bộ xem nhiều ảnh thay vì lightbox cũ
+    document.addEventListener('click', (e) => {
+        const fig = e.target.closest('.doc-figure[data-gallery]');
+        if (!fig) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        openGallery(fig);
+    }, true);
+
+    btnPrev.addEventListener('click', (e) => { e.stopPropagation(); stepGallery(-1); });
+    btnNext.addEventListener('click', (e) => { e.stopPropagation(); stepGallery(1); });
+    btnClose.addEventListener('click', (e) => { e.stopPropagation(); closeGallery(); });
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeGallery(); });
+
+    // Phím mũi tên ← / → lướt ảnh và ESC đóng khung (không làm nhảy slide nền)
+    document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('open')) return;
+        if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            stepGallery(1);
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            stepGallery(-1);
+        } else if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            closeGallery();
+        }
+    }, true);
+
+    // Vuốt ngang trái/phải ngay trong bộ xem ảnh trên điện thoại
+    let touchX = 0;
+    modal.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) touchX = e.touches[0].clientX;
+    }, { passive: true });
+
+    modal.addEventListener('touchend', (e) => {
+        if (!modal.classList.contains('open') || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50) stepGallery(dx < 0 ? 1 : -1);
+    }, { passive: true });
 })();
 </script>
 </body>
